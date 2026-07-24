@@ -17,7 +17,7 @@ app.use(morgan("dev"));
 app.use(express.json());
 app.use(CookieParser());
 app.use(cors({
-    origin:  ["http://localhost:400","https://authrozer.vercel.app"],
+    origin:  ["http://localhost:400","https://authrozer-g652nzo7u-vijayyadav0907s-projects.vercel.app"],
     credentials: true
 }));
 

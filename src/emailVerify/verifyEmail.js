@@ -11,13 +11,19 @@ const __dirname = path.dirname(__filename);
 
 export const VerifyMail = async (token, email, username) => {
     try {
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-                user: Config.MAIL,
-                pass: Config.MAIL_PASSWORD,
-            },
-        });
+const transporter = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false,
+    family: 4,
+    auth: {
+        user: Config.MAIL,
+        pass: Config.MAIL_PASSWORD,
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 10000,
+});
 
         // Configure Handlebars
         transporter.use(
